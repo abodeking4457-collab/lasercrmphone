@@ -1,0 +1,45 @@
+{
+  "appId": "com.lasercrm.admin",
+  "productName": "LASER CRM Admin",
+  "copyright": "Copyright © LASER CRM Desktop",
+  "extraMetadata": {
+    "main": "electron/main-admin.cjs"
+  },
+  "directories": {
+    "output": "release/admin"
+  },
+  "files": [
+    "admin.html",
+    "styles.css",
+    "dist/**/*",
+    "assets/**/*",
+    "electron/createWindow.cjs",
+    "electron/main-admin.cjs",
+    "electron/preload.cjs",
+    "electron/server.cjs",
+    "package.json"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "LASER CRM Admin",
+    "artifactName": "LASER-CRM-Admin-Setup-${version}.exe"
+  },
+  "portable": {
+    "artifactName": "LASER-CRM-Admin-Portable-${version}.exe"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "laser-crm-desktop",
+  "version": "1.0.0",
+  "description": "LASER CRM Desktop — نظام إدارة ورشة ومطبعة الليزر (تطبيق الإدارة وتطبيق الموظف المستقلين)",
+  "author": "LASER CRM Workshop",
+  "license": "MIT",
+  "main": "electron/main-admin.cjs",
+  "scripts": {
+    "start": "node cloud-server/index.cjs",
+    "server:start": "node cloud-server/index.cjs",
+    "build": "node scripts/build.mjs web",
+    "build:admin": "node scripts/build.mjs admin",
+    "build:employee": "node scripts/build.mjs employee",
+    "dev:admin": "npm run build:admin && electron electron/main-admin.cjs",
+    "dev:employee": "npm run build:employee && electron electron/main-employee.cjs",
+    "dist:admin": "npm run build:admin && electron-builder --config electron-builder-admin.json --win",
+    "dist:employee": "npm run build:employee && electron-builder --config electron-builder-employee.json --win",
+    "dist:all": "npm run dist:admin && npm run dist:employee"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3"
+  }
+}

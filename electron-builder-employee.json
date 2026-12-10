@@ -1,0 +1,44 @@
+{
+  "appId": "com.lasercrm.employee",
+  "productName": "LASER CRM Employee",
+  "copyright": "Copyright © LASER CRM Desktop",
+  "extraMetadata": {
+    "main": "electron/main-employee.cjs"
+  },
+  "directories": {
+    "output": "release/employee"
+  },
+  "files": [
+    "employee.html",
+    "styles.css",
+    "dist/**/*",
+    "assets/**/*",
+    "electron/createWindow.cjs",
+    "electron/main-employee.cjs",
+    "electron/preload.cjs",
+    "package.json"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "LASER CRM Employee",
+    "artifactName": "LASER-CRM-Employee-Setup-${version}.exe"
+  },
+  "portable": {
+    "artifactName": "LASER-CRM-Employee-Portable-${version}.exe"
+  }
+}
